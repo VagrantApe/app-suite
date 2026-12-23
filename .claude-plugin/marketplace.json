@@ -1,12 +1,20 @@
 {
   "name": "app-suite",
-  "description": "Skills for building mobile apps quickly: ASO keyword research, idea vetting and store review.",
-  "owner": { "name": "Craig Lucksted", "url": "https://github.com/VagrantApe" },
+  "description": "Plugins for building apps and games quickly with Claude Code.",
+  "owner": {
+    "name": "Craig Lucksted",
+    "url": "https://github.com/VagrantApe"
+  },
   "plugins": [
     {
       "name": "app-suite",
       "source": "./",
       "description": "Skills for finding, vetting and shipping mobile apps."
+    },
+    {
+      "name": "studio",
+      "source": "./plugins/studio",
+      "description": "A conductor and crew for building Unity mobile games, with a project layout and free art tools. Claude Code only."
     }
   ]
 }
