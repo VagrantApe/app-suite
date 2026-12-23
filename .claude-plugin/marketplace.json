@@ -1,12 +1,20 @@
 {
   "name": "app-suite",
-  "description": "Skills for building mobile apps quickly: ASO keyword research, idea vetting and store review.",
-  "owner": { "name": "Craig Lucksted", "url": "https://github.com/VagrantApe" },
+  "description": "Plugins for building mobile apps quickly: keyword research, idea vetting and store review (App Suite), and a conductor with a crew of agents that takes an Expo app from idea to store (Foundry).",
+  "owner": {
+    "name": "Craig Lucksted",
+    "url": "https://github.com/VagrantApe"
+  },
   "plugins": [
     {
       "name": "app-suite",
       "source": "./",
       "description": "Skills for finding, vetting and shipping mobile apps."
+    },
+    {
+      "name": "foundry",
+      "source": "./plugins/foundry",
+      "description": "A conductor and crew for building Expo apps from idea to store, with a starter kit. Claude Code only."
     }
   ]
 }

@@ -8,6 +8,8 @@ Skills for Claude Code and Codex that help you build mobile apps quickly: find a
 | `vet-app-idea` | Available | Scores an idea go / maybe / no-go on demand, competition, money, stack fit, policy risk and build size, with the evidence for each, then works through any no-go with you until it's fixed or shelved. Keeps one idea file per idea |
 | `store-review` | Available | A pre-submission review of an Expo project against Apple's App Review Guidelines and Google Play's policies: blockers, risks and console tasks, each with its guideline, the evidence in the code, and the fix. It checks Apple's live guidelines for changes since its rules were written |
 
+This repository is also a marketplace with a second plugin, **[Foundry](plugins/foundry#readme)**: a conductor and a crew of agents that take an Expo app from idea to store, with a starter kit for new apps. Foundry is for Claude Code only and is installed separately (`claude plugin install foundry@app-suite`).
+
 ## Install
 
 **Claude Code**
@@ -84,7 +86,7 @@ claude --plugin-dir .                       # Claude Code: load the plugin from 
 codex plugin marketplace add .              # Codex: add this checkout as a marketplace, then: codex plugin add app-suite@app-suite
 node skills/aso-research/scripts/suggest.mjs "plant care" --expand
 node skills/aso-research/scripts/serp.mjs "plant watering schedule" "plant care"
-node --test tests/*.test.mjs skills/*/tests/*.test.mjs
+node --test tests/*.test.mjs skills/*/tests/*.test.mjs plugins/*/tests/*.test.mjs
 node skills/vet-app-idea/scripts/unit-economics.mjs --price 4.99 --period month --cost photo=0.04
 node skills/store-review/scripts/scan.mjs skills/store-review/tests/fixtures/bad-app
 node skills/store-review/scripts/drift.mjs

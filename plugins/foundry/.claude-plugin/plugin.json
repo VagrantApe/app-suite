@@ -1,0 +1,46 @@
+{
+  "name": "foundry",
+  "displayName": "Foundry",
+  "version": "0.1.0",
+  "description": "A conductor and crew for building Expo apps from idea to store: cuts an app's work into tasks, runs specialist agents in parallel git worktrees, lands their branches one at a time, and stops at your gates. Includes a starter kit for new apps.",
+  "author": {
+    "name": "Craig Lucksted",
+    "url": "https://github.com/VagrantApe"
+  },
+  "homepage": "https://github.com/VagrantApe/app-suite/tree/main/plugins/foundry#readme",
+  "repository": "https://github.com/VagrantApe/app-suite",
+  "license": "MIT",
+  "keywords": ["expo", "react-native", "mobile", "agents", "worktrees", "app-store", "google-play", "indie"],
+  "userConfig": {
+    "apps_dir": {
+      "type": "string",
+      "title": "Apps folder",
+      "description": "The folder that holds your apps, one folder per app. New apps are created here.",
+      "default": "~/code/expo"
+    },
+    "bundle_prefix": {
+      "type": "string",
+      "title": "Bundle id prefix",
+      "description": "The start of every new app's bundle id and Android package, such as com.yourname. A new app called Trail Log gets com.yourname.traillog.",
+      "default": ""
+    },
+    "github_owner": {
+      "type": "string",
+      "title": "GitHub account",
+      "description": "The GitHub user or organization your app repositories go under. Leave empty to use the account gh is signed in to.",
+      "default": ""
+    },
+    "keys_dir": {
+      "type": "string",
+      "title": "Store keys folder",
+      "description": "Where your store keys are kept (play-service-account.json, App Store Connect .p8). Agents pass these files by path and are blocked from reading them.",
+      "default": "~/.config/foundry/keys"
+    },
+    "site_prefix": {
+      "type": "string",
+      "title": "Website prefix",
+      "description": "The start of each app's EAS Hosting address: <prefix>-<folder>.expo.app. Leave empty to use your GitHub account name in lowercase.",
+      "default": ""
+    }
+  }
+}
