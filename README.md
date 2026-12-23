@@ -8,7 +8,17 @@ Skills for Claude Code and Codex that help you build mobile apps quickly: find a
 | `vet-app-idea` | Available | Scores an idea go / maybe / no-go on demand, competition, money, stack fit, policy risk and build size, with the evidence for each, then works through any no-go with you until it's fixed or shelved. Keeps one idea file per idea |
 | `store-review` | Available | A pre-submission review of an Expo project against Apple's App Review Guidelines and Google Play's policies: blockers, risks and console tasks, each with its guideline, the evidence in the code, and the fix. It checks Apple's live guidelines for changes since its rules were written |
 
-This repository is also a marketplace with another plugin, **[Studio](plugins/studio#readme)**: a conductor and a crew of agents that build Unity mobile games. Studio is for Claude Code only and is installed separately (`claude plugin install studio@app-suite`).
+## More plugins in this marketplace
+
+This repository is also a marketplace with three more plugins. Each is a conductor you talk to and a crew of agents that work in parallel git worktrees and stop at your gates. They are for Claude Code only, and each is installed separately.
+
+| Plugin | What it does | Install |
+|---|---|---|
+| **[Foundry](plugins/foundry#readme)** | Takes an Expo app from idea to store, with a starter kit for new apps | `claude plugin install foundry@app-suite` |
+| **[Arcade](plugins/arcade#readme)** | Builds three.js browser games, WebGPU first, from a game template | `claude plugin install arcade@app-suite` |
+| **[Studio](plugins/studio#readme)** | Builds Unity mobile games, with art and audio from Blender and code | `claude plugin install studio@app-suite` |
+
+Each has its own README with what it needs, its settings and how to use it. Foundry uses the App Suite skills above for research, vetting and store review, so install both for Expo work. These three are not offered to Codex: they rely on Claude Code's subagents and plugin settings.
 
 ## Install
 
@@ -92,6 +102,8 @@ node skills/store-review/scripts/scan.mjs skills/store-review/tests/fixtures/bad
 node skills/store-review/scripts/drift.mjs
 claude plugin validate .claude-plugin/plugin.json --strict
 ```
+
+The other plugins live in `plugins/foundry`, `plugins/arcade` and `plugins/studio`, each with its own tests in `plugins/<name>/tests/` (run by the `node --test` line above). Load one from this checkout with `claude --plugin-dir plugins/<name>` and check it with `claude plugin validate plugins/<name>`.
 
 The plugin has two manifests that must agree (a test checks): `.claude-plugin/plugin.json` for Claude Code and `plugin.json` for Codex and other [Agent Plugins](https://agent-plugins.org) clients, with matching marketplaces in `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`.
 

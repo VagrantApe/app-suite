@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+artifacts/
+.port
+.wrangler/
+.env
+.env.*
+.DS_Store
+*.blend1
+*.blend2

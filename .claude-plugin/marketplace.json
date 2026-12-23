@@ -1,6 +1,6 @@
 {
   "name": "app-suite",
-  "description": "Plugins for building apps and games quickly with Claude Code.",
+  "description": "Plugins for building apps and games quickly with Claude Code: keyword research, idea vetting and store review (App Suite), and conductors with crews of agents for Expo apps (Foundry), three.js browser games (Arcade) and Unity mobile games (Studio).",
   "owner": {
     "name": "Craig Lucksted",
     "url": "https://github.com/VagrantApe"
@@ -10,6 +10,16 @@
       "name": "app-suite",
       "source": "./",
       "description": "Skills for finding, vetting and shipping mobile apps."
+    },
+    {
+      "name": "foundry",
+      "source": "./plugins/foundry",
+      "description": "A conductor and crew for building Expo apps from idea to store, with a starter kit. Claude Code only."
+    },
+    {
+      "name": "arcade",
+      "source": "./plugins/arcade",
+      "description": "A conductor and crew for building three.js browser games, WebGPU first, with a game template. Claude Code only."
     },
     {
       "name": "studio",

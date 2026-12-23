@@ -1,0 +1,72 @@
+--- a/scripts/inspect-canvas.mjs	2026-12-21 14:15:50
++++ b/scripts/inspect-canvas.mjs	2026-12-21 14:15:50
+@@ -337,10 +337,22 @@
+ }
+ 
+ // Records which GPU actually rasterized the run, so a software fallback can never
+-// masquerade as performance evidence again. Reuses the game's own context when it
+-// is WebGL rather than allocating a second one.
++// masquerade as performance evidence again. On the WebGL 2 backend it reuses the
++// game's own context; on WebGPU (the canvas has no WebGL context) it asks for an
++// adapter with the same defaults and reads its info.
+ async function readGpuInfo(page) {
+-  const info = await page.evaluate(() => {
++  const info = await page.evaluate(async () => {
++    const backend = window.__THREE_GAME_DIAGNOSTICS__?.backend ?? null;
++    if (backend === 'webgpu' && navigator.gpu) {
++      const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
++      if (!adapter) return null;
++      const a = adapter.info ?? {};
++      return {
++        renderer: [a.vendor, a.architecture, a.device, a.description].filter(Boolean).join(' ') || 'webgpu adapter',
++        vendor: a.vendor ?? null,
++        fallbackAdapter: Boolean(a.isFallbackAdapter ?? adapter.isFallbackAdapter),
++      };
++    }
+     const canvas = document.querySelector('canvas');
+     if (!canvas) return null;
+     let gl = null;
+@@ -361,9 +373,10 @@
+     return { renderer: null, vendor: null, softwareRendered: null };
+   }
+ 
++  const { fallbackAdapter = false, ...rest } = info;
+   return {
+-    ...info,
+-    softwareRendered: /swiftshader|llvmpipe|software|basic render/i.test(info.renderer),
++    ...rest,
++    softwareRendered: fallbackAdapter || /swiftshader|llvmpipe|software|basic render/i.test(info.renderer),
+   };
+ }
+ 
+@@ -478,6 +491,7 @@
+     runId: args.runId ?? null,
+     seed: args.seed ?? null,
+     screenshotPath: null,
++    backend: null,
+     gpu: null,
+     result: null,
+     consoleErrors,
+@@ -496,9 +510,14 @@
+     // networkidle adds a fixed idle window to every capture.
+     await page.goto(args.url, { waitUntil: 'load' });
+     await page.waitForSelector('canvas', { state: 'visible', timeout: 10_000 });
++    // The game initialises its WebGPU renderer before publishing the hooks; a cold dev server can take a while.
++    if (args.state || args.seed != null) {
++      await page.waitForFunction(() => Boolean(window.__THREE_GAME_TEST_HOOKS__), null, { timeout: 30_000 }).catch(() => {});
++    }
+     const applied = await prepareCapture(page, { ...args, wait: settleWait(args.wait, args.state) });
+     report.state = applied.appliedState;
+     report.appliedState = applied.appliedState;
++    report.backend = await page.evaluate(() => window.__THREE_GAME_DIAGNOSTICS__?.backend ?? null);
+     report.gpu = await readGpuInfo(page);
+     const screenshotPath = args.screenshotPath ?? path.join(args.out, `${baseName}.png`);
+     report.result = await captureCanvas(page, mode, screenshotPath);
+@@ -535,6 +554,7 @@
+     parts.push(`reason=${result.reason}`);
+     if (result.error) parts.push(`error=${JSON.stringify(result.error.slice(0, 300))}`);
+   }
++  parts.push(`backend=${report.backend ?? 'unknown'}`);
+   if (report.gpu?.renderer) parts.push(report.gpu.softwareRendered ? 'gpu=SOFTWARE(fps-invalid)' : 'gpu=hardware');
+   const metrics = result.metrics;
+   if (metrics) {
