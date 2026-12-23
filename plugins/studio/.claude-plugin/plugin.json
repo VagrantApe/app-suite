@@ -1,0 +1,40 @@
+{
+  "name": "studio",
+  "displayName": "Studio",
+  "version": "0.1.0",
+  "description": "A conductor and crew for building Unity mobile games: cuts a game's work into tasks, runs specialist agents in parallel git worktrees with one headless Editor each, lands their branches one at a time, and stops at your gates. Uses Blender and code for free art and audio.",
+  "author": {
+    "name": "Craig Lucksted",
+    "url": "https://github.com/VagrantApe"
+  },
+  "homepage": "https://github.com/VagrantApe/app-suite/tree/main/plugins/studio#readme",
+  "repository": "https://github.com/VagrantApe/app-suite",
+  "license": "MIT",
+  "keywords": ["unity", "games", "mobile-games", "android", "blender", "agents", "worktrees", "indie"],
+  "userConfig": {
+    "games_dir": {
+      "type": "string",
+      "title": "Games folder",
+      "description": "The folder that holds your Unity games, one folder per game. New games are created here.",
+      "default": "~/code/unity"
+    },
+    "company_name": {
+      "type": "string",
+      "title": "Company name",
+      "description": "The company name set in each new game's Player Settings. Leave empty to be asked when a game is created.",
+      "default": ""
+    },
+    "bundle_prefix": {
+      "type": "string",
+      "title": "Bundle id prefix",
+      "description": "The start of every new game's bundle id, such as com.yourname. A game called Sky Hopper gets com.yourname.skyhopper.",
+      "default": ""
+    },
+    "github_owner": {
+      "type": "string",
+      "title": "GitHub account",
+      "description": "The GitHub user or organization your game repositories go under. Leave empty to use the account gh is signed in to.",
+      "default": ""
+    }
+  }
+}
