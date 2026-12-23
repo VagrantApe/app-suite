@@ -1,0 +1,40 @@
+{
+  "name": "arcade",
+  "displayName": "Arcade",
+  "version": "0.1.0",
+  "description": "A conductor and crew for building three.js browser games: cuts a game's work into tasks, runs specialist agents in parallel git worktrees with one dev server each, lands their branches one at a time, and stops at your gates. WebGPU first, with a game template and budgets.",
+  "author": {
+    "name": "Craig Lucksted",
+    "url": "https://github.com/VagrantApe"
+  },
+  "homepage": "https://github.com/VagrantApe/app-suite/tree/main/plugins/arcade#readme",
+  "repository": "https://github.com/VagrantApe/app-suite",
+  "license": "MIT",
+  "keywords": ["threejs", "webgpu", "games", "browser-games", "agents", "worktrees", "indie"],
+  "userConfig": {
+    "games_dir": {
+      "type": "string",
+      "title": "Games folder",
+      "description": "The folder that holds your games, one folder per game. New games are created here, and the community skill packs are fetched into its .packs folder.",
+      "default": "~/code/threejs"
+    },
+    "github_owner": {
+      "type": "string",
+      "title": "GitHub account",
+      "description": "The GitHub user or organization your game repositories go under. Leave empty to use the account gh is signed in to.",
+      "default": ""
+    },
+    "pages_project": {
+      "type": "string",
+      "title": "Cloudflare Pages project",
+      "description": "The name of the one Cloudflare Pages project your games ship to, each in its own folder. Leave empty to be asked at the first ship.",
+      "default": ""
+    },
+    "play_domain": {
+      "type": "string",
+      "title": "Games domain",
+      "description": "A custom domain for your games, such as play.example.com. Leave empty to use the project's pages.dev address.",
+      "default": ""
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "frameP95Ms": 18,
+  "initialKb": 5120,
+  "interactiveMs": 3000,
+  "heapGrowthPct": 10
+}

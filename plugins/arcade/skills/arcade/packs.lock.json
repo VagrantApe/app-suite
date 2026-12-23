@@ -1,0 +1,26 @@
+{
+  "about": "Community three.js skill packs that arcade reads as references. They are not part of this plugin: scripts/fetch-packs.sh clones each one at the commit below into <games>/.packs/, after the owner has agreed.",
+  "packs": [
+    {
+      "name": "threejs-game-skills",
+      "repo": "https://github.com/majidmanzarpour/threejs-game-skills.git",
+      "commit": "def2d5b2525bde4cfc1a4f4be33049f7a09c60c9",
+      "dated": "2026-12-10",
+      "license": "MIT"
+    },
+    {
+      "name": "threejs-skills",
+      "repo": "https://github.com/cloudai-x/threejs-skills.git",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "dated": "2026-10-19",
+      "license": "MIT"
+    },
+    {
+      "name": "webgpu-claude-skill",
+      "repo": "https://github.com/dgreenheck/webgpu-claude-skill.git",
+      "commit": "af2319bd01bb7cc881267a9ef42cafdaf5e9029d",
+      "dated": "2026-04-10",
+      "license": "none stated; kept on this machine as a reference only"
+    }
+  ]
+}
