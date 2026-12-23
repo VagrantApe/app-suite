@@ -70,7 +70,7 @@ test('nothing in the plugin points at the author\'s machine', () => {
   const personal = /vagrant|~\/\.claude\/|\/Users\/|squarespace/i
   const text = /\.(md|mjs|js|ts|json|sh|html|css|patch)$/
   for (const file of walk(plugin).filter((f) => text.test(f) && !f.includes('/tests/plugin.test.mjs'))) {
-    const hit = readFileSync(file, 'utf8').split('\n').find((line) => personal.test(line.replace(/github\.com\/VagrantApe/g, '')))
+    const hit = readFileSync(file, 'utf8').split('\n').find((line) => personal.test(line.replace(/github\.com\/VagrantApe|VagrantApe\/app-suite/g, '')))
     assert.equal(hit, undefined, `${file}: ${hit}`)
   }
 })
