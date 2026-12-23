@@ -12,6 +12,11 @@
       "description": "Skills for finding, vetting and shipping mobile apps."
     },
     {
+      "name": "foundry",
+      "source": "./plugins/foundry",
+      "description": "A conductor and crew for building Expo apps from idea to store, with a starter kit. Claude Code only."
+    },
+    {
       "name": "arcade",
       "source": "./plugins/arcade",
       "description": "A conductor and crew for building three.js browser games, WebGPU first, with a game template. Claude Code only."

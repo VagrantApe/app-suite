@@ -8,7 +8,14 @@ Skills for Claude Code and Codex that help you build mobile apps quickly: find a
 | `vet-app-idea` | Available | Scores an idea go / maybe / no-go on demand, competition, money, stack fit, policy risk and build size, with the evidence for each, then works through any no-go with you until it's fixed or shelved. Keeps one idea file per idea |
 | `store-review` | Available | A pre-submission review of an Expo project against Apple's App Review Guidelines and Google Play's policies: blockers, risks and console tasks, each with its guideline, the evidence in the code, and the fix. It checks Apple's live guidelines for changes since its rules were written |
 
-This repository is also a marketplace with another plugin, **[Arcade](plugins/arcade#readme)**: a conductor and a crew of agents that build three.js browser games. Arcade is for Claude Code only and is installed separately (`claude plugin install arcade@app-suite`).
+## More plugins in this marketplace
+
+This repository is also a marketplace with two more plugins. Each is a conductor you talk to and a crew of agents that work in parallel git worktrees and stop at your gates. They are for Claude Code only, and each is installed separately.
+
+| Plugin | What it does | Install |
+|---|---|---|
+| **[Foundry](plugins/foundry#readme)** | Takes an Expo app from idea to store, with a starter kit for new apps | `claude plugin install foundry@app-suite` |
+| **[Arcade](plugins/arcade#readme)** | Builds three.js browser games, WebGPU first, from a game template | `claude plugin install arcade@app-suite` |
 
 ## Install
 
