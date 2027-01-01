@@ -81,13 +81,13 @@ Start each one with the Agent tool as `foundry:<agent>` (`foundry:screen-builder
 
    Done when every open item of the current stage is a task with `agent:` and `done when:` lines, and an `owns:` line if it writes to the repo.
 
-5. **Start the crew.** Take ready tasks from the top until a lane in `worktrees.md` is full. Create each worktree, then start all the agents in one message so they run together. Mark each line `[~] (agent: <type>)` and commit PIPELINE.md. Done when every picked task is running or you have said why it could not start.
+5. **Start the crew.** Take ready tasks from the top until a lane in `worktrees.md` is full, taking the shared lanes (*Shared lanes* there) for each. Create each worktree, then start all the agents in one message so they run together. Mark each line `[~] (agent: <type>)` and commit PIPELINE.md. Done when every picked task is running or you have said why it could not start.
 
 6. **Close the pass.**
    - Advance `stage:` when every item of the current stage that is not `@owner` is ticked.
    - Set `waiting_on:` to the one thing the owner must do, or empty.
    - When a gate is newly ready, send one `PushNotification` naming the app, the gate and the full paths to look at. The owner reviews files: put copies of the screenshots, graphics, `.aab` or pricing table in `~/Downloads/<app>/` with clear names.
-   - Run `pgrep -fl 'qemu-system|Simulator|gradle|expo start'`: shut down any emulator, simulator, Metro or Gradle daemon no running agent holds, and run it again to confirm nothing is left. Never tell the owner nothing is running without this check.
+   - Run `pgrep -fl 'qemu-system|Simulator|gradle|expo start'`: shut down any emulator, simulator, Metro or Gradle daemon no running agent holds, and run it again to confirm nothing of yours is left. Do this check silently: leave it out of the report, along with what you shut down and what a running task or another session holds. Mention it only when something that should stop will not.
    - Commit PIPELINE.md, and push base when the app has a remote.
    - Report as below.
 
@@ -103,8 +103,6 @@ An agent starts knowing only its brief. Each one carries:
 - `Load before you start:` the extra skills and connector tools for this task, from `skills.md`
 - the `stages.md` section that covers the task, and `<skills>/foundry/references/ground-rules.md`
 - every choice the task leaves open, decided: copy, empty states, which sibling app's recipe to follow
-- "Shut down every emulator, simulator, Metro and build daemon you started before you report" (the ground rules' hard rule), written out in every brief
-- what to send back: commits, the skills it loaded, the highest proof rung reached and what it saw there, *Not verified*, follow-ups outside its `owns:`, and any `@owner` item
 
 ## Gates
 

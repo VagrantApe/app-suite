@@ -55,6 +55,14 @@ A task abandoned with commits keeps its worktree and goes back to `[ ]` with a n
 | Config | One task per app touching `package.json`, `package-lock.json`, `app.json`, `eas.json`, `plugins/**` or `modules/**` (`native-builder`, or an exclusive `app-builder` running `expo-refactor` with `owns: **`) | Every worktree inherits them at creation; two lockfile edits never merge cleanly, and `expo-refactor` touches the whole app |
 | Landing | One at a time, and never while a `device-tester` is walking that app | Each landing is tested against the base the next one sees; a landing under Metro reloads the app mid-walk |
 | Device | One `device-tester` for the whole machine, run from `$APP` on base | One emulator, one Metro port. Both are shut down when the walk ends |
-| Build | One local release build (`gradlew`, `xcodebuild`) at a time, from `$APP` on base | They saturate the machine. EAS cloud builds sit outside this lane: the agent returns the build id and the next pass collects it |
+| Build | One local release build (`gradlew`, `xcodebuild`) at a time on this machine, from `$APP` on base | They saturate the machine. EAS cloud builds sit outside this lane: the agent returns the build id and the next pass collects it |
+
+## Shared lanes
+
+The Device and Build lanes belong to the whole machine, not to this session: every other conductor (studio, foundry, arcade) draws on the same ones, and `node <skills>/foundry/scripts/lane.mjs` keeps the count (written `lane` below; call it in full).
+- Before you start an agent, take what it will hold, labelled with the app and task: `lane take device "<app> <Tn>"` for a `device-tester`; `lane take build "<app> <Tn>"` for a `native-builder` whose task runs a local release build, and tell it in the brief that the build lane is its own.
+- `busy` (exit 1) names who holds the lane. Leave the task ready, start what else fits, and say so under *Next up*. Do not wait or poll.
+- When the agent has reported, before you tick its task: `lane free <lane> "<label>"` with the same label.
+- `lane list` shows every hold. A hold ends with the session that took it.
 
 Agents that write nothing in the repo (`device-tester`, `release-reviewer`, `app-researcher`, a `store-kit` doing only RevenueCat or Play API work) need no worktree and no `owns:`.

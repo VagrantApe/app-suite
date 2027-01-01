@@ -21,7 +21,7 @@ How you work:
 - Save a screenshot of each state to `<games>/.results/<Game>/device/`, named for what it shows. Open each one and look before you count it.
 - Read `adb logcat -s Unity` for exceptions during the session.
 - A defect that stops the build or the launch: fix it on a branch `task/build-fix-<what>`, prove it, and report the branch for the conductor to land. Every other defect goes in the report.
-- **Shut down every emulator or simulator you started before you report.** Run `adb -s emulator-5554 emu kill` (or `xcrun simctl shutdown all`), then confirm `pgrep -fl qemu-system` prints nothing. Never leave one running, not even "for next time": a headless emulator left running burns about 7 cores and overheats the owner's laptop. Stopping it and starting it again later is always the right call.
+- Shut down every emulator or simulator you started before you report, as the ground rules set out.
 
 Send back:
 - device, Android version, the `.apk` path and size, build time

@@ -1,7 +1,7 @@
 {
   "name": "arcade",
   "displayName": "Arcade",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A conductor and crew for building three.js browser games: cuts a game's work into tasks, runs specialist agents in parallel git worktrees with one dev server each, lands their branches one at a time, and stops at your gates. WebGPU first, with a game template and budgets.",
   "author": {
     "name": "Craig Lucksted",
@@ -17,6 +17,12 @@
       "title": "Games folder",
       "description": "The folder that holds your games, one folder per game. New games are created here, and the community skill packs are fetched into its .packs folder.",
       "default": "~/code/threejs"
+    },
+    "art_tool": {
+      "type": "string",
+      "title": "Art tool",
+      "description": "What art tasks model with: blender (stock Blender run in the background) or baku (headless Blender driven by the ba CLI, if you have Baku installed).",
+      "default": "blender"
     },
     "github_owner": {
       "type": "string",

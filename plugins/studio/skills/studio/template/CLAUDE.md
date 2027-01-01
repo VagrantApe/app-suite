@@ -10,7 +10,7 @@ A Unity 6 mobile game (Android first, iOS later), built by agents under the `/st
 | `Assets/Game/Features/<Feature>/` | One vertical feature: `Runtime/`, `Tests/`, `Prefabs/`, `Data/`, each feature its own asmdef `Game.<Feature>` | The task that owns that feature |
 | `Assets/Game/Scenes/` | Scenes. A scene has one writer at a time | A `scene-builder` task that owns that scene |
 | `Assets/Art/<Set>/` | Imported models, textures, audio | An `asset-maker` task |
-| `ArtSource/<Set>/` | `.blend` files and the Blender scripts that made them | The same `asset-maker` task |
+| `ArtSource/<Set>/` | `.blend` files and the scripts that made them (Blender `.py`, or Baku `.js`) | The same `asset-maker` task |
 | `AgentScripts/` | One-off editor scripts run with `unity command script run`. Outside `Assets/`, so writing here triggers no import | Any task; delete before committing unless reusable |
 | `ProjectSettings/`, `Packages/` | Project-wide settings and packages | The conductor's settings lane only |
 

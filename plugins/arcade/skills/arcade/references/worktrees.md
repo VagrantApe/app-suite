@@ -41,7 +41,15 @@ Then open the captures the agent named, tick the board line, commit the board, a
 | Path | One writer per `owns:` path; one writer per scene | Two writers on one scene file is a hand merge |
 | Settings | One task at a time touching `package.json`, the lockfile, the config files, `index.html`, `scripts/` or `tests/`, run by the conductor on `main`, committed only after `npm run check && npm run e2e` both exit 0 (read the exit code, not the last lines of output) | Every worktree inherits them at creation. Worktrees already open pick a new dependency up when main is merged in at landing |
 | Landing | One merge at a time | Each landing is tested against the main the next one will see |
-| Device | One `browser-tester` or one measuring `arcade-reviewer` | One phone, one adb, and frame times are only true with the GPU to themselves. Start it when no builder is mid-test, or accept emulated numbers as rehearsal |
+| Device | One `browser-tester` or one measuring `arcade-reviewer` on this machine, across every session | One phone, one adb, and frame times are only true with the GPU to themselves. Start it when no builder is mid-test, or accept emulated numbers as rehearsal |
 | Deploy | The conductor only, from `main` | `deploy.md` |
 
-A `prop-maker` running only Blender, and an `arcade-reviewer` reading code, sit outside the builder lane's server count but inside its limit of four.
+## Shared lanes
+
+The Device lane belongs to the whole machine, not to this session: every other conductor (studio, foundry, arcade) draws on the same one, and `node <arcade>/scripts/lane.mjs` keeps the count (written `lane` below; call it in full).
+- Before you start a `browser-tester`, or an `arcade-reviewer` that measures, take it, labelled with the game and task: `lane take device "<Game> <Tn>"`.
+- `busy` (exit 1) names who holds the lane. Leave the task ready, start what else fits, and say so under *Next up*. Do not wait or poll.
+- When the agent has reported, before you tick its task: `lane free <lane> "<label>"` with the same label.
+- `lane list` shows every hold. A hold ends with the session that took it.
+
+A `prop-maker` running only Blender or Baku, and an `arcade-reviewer` reading code, sit outside the builder lane's server count but inside its limit of four.

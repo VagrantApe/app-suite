@@ -8,7 +8,7 @@ A game moves through these on its `docs/BOARD.md`. The conductor writes the task
 - controls as intents on the shared input layer (move, primary, secondary), for one thumb and for a keyboard
 - orientation: portrait, landscape or both. Fixed here; every scene and capture follows it
 - session length, camera, and how the player loses and restarts
-- art direction that code, CC0 packs and a Blender script can deliver (low-poly, flat colour)
+- art direction that code, CC0 packs and a Blender or Baku script can deliver (low-poly, flat colour)
 - the contents of the graybox
 - renderer: WebGPU first. `WebGPURenderer` from `three/webgpu`, which falls back to its WebGL 2 backend where WebGPU is missing; custom materials are TSL node materials and post-processing is a TSL `RenderPipeline`. Every graphics brief gets the WebGPU skill in `skills.md` and the threejsresources MCP guides. A design names plain `WebGLRenderer` only with a reason (a target device the fallback cannot serve)
 - physics: none, hand-written collision, or Rapier, with the reason

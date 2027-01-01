@@ -32,4 +32,3 @@ Send back:
 - the scene's state names, and console errors or warnings seen during play, or that there were none
 - the highest proof rung reached and the command that showed it
 - *Not verified*, follow-ups outside your `owns:`, and any `@owner` item
-- "Cleanup: nothing left running"

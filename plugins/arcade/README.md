@@ -17,7 +17,7 @@ claude plugin install arcade@app-suite
 
 ### What else it needs
 
-- **On your machine:** Node.js 20 or newer, git with Git LFS (`brew install git-lfs`), and the GitHub CLI (`gh`, signed in). Blender is used for art when it is installed. An Android phone with `adb` is used for device checks when one is attached.
+- **On your machine:** Node.js 20 or newer, git with Git LFS (`brew install git-lfs`), and the GitHub CLI (`gh`, signed in). Blender is used for art when it is installed, or Baku (headless Blender with the `ba` command and its `baku` skill) when you set the art tool to `baku`. An Android phone with `adb` is used for device checks when one is attached.
 - **To ship:** a Cloudflare account. Arcade never creates accounts or signs in for you; `npx wrangler login` is your step.
 
 ### The community skill packs
@@ -42,6 +42,7 @@ The plugin connects one MCP server, the public three.js guides at `https://three
 |---|---|---|
 | Games folder (`games_dir`) | `~/code/threejs` | The folder that holds your games, one folder per game |
 | GitHub account (`github_owner`) | the account `gh` is signed in to | Where game repositories are created |
+| Art tool (`art_tool`) | `blender` | What art tasks model with: `blender` (stock Blender in the background) or `baku` (headless Blender through the `ba` command) |
 | Cloudflare Pages project (`pages_project`) | asked at the first ship | The one Pages project your games ship to, each in its own folder |
 | Games domain (`play_domain`) | none | A custom domain such as `play.example.com`. Without one, games are at the project's `pages.dev` address |
 
@@ -67,9 +68,15 @@ Each game keeps its state in `docs/BOARD.md`, so a new session picks up where th
 
 The conductor works best on the strongest model you have. The crew's models are set in each agent's file (`agents/*.md`).
 
+## More than one session
+
+The phone and its frame-time measurements are shared by the whole machine, whichever plugin or session wants them. Before the conductor starts an agent that needs one, it takes the lane with `skills/arcade/scripts/lane.mjs`; when another session holds it, the task waits and the conductor starts something else. A hold ends with the session that took it. Studio, Foundry and Arcade ship the same script and count against the same lanes, kept in `~/.local/state/app-suite/lanes` (`%LOCALAPPDATA%\app-suite\lanes` on Windows; set `LANE_DIR` to move it). `node skills/arcade/scripts/lane.mjs list` shows who holds what.
+
+It runs on macOS and Linux. The Windows path is written but has not been run.
+
 ## What agents may and may not do
 
-`skills/arcade/references/ground-rules.md` is given to every agent. In short: they work inside their own worktree and ports, use only free tools and CC0 assets unless you say otherwise, never call `wrangler`, never type a password or key, and shut down every server, browser and Blender they start. Unlike Foundry, this plugin installs no hook: these limits are instructions, backed by your own Claude Code permission settings.
+`skills/arcade/references/ground-rules.md` is given to every agent. In short: they work inside their own worktree and ports, use only free tools and CC0 assets unless you say otherwise, never call `wrangler`, never type a password or key, and shut down every server, browser, Blender and Baku session they start. Unlike Foundry, this plugin installs no hook: these limits are instructions, backed by your own Claude Code permission settings.
 
 ## Develop
 
