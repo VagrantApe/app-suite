@@ -32,4 +32,3 @@ Send back:
 - what you could not reach and why
 - anything in `proof.md`'s device steps that needed changing, with the command that worked
 - any branch you made
-- "Cleanup: nothing left running"

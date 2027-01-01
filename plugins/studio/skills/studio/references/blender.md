@@ -1,5 +1,7 @@
 # Art from Blender
 
+For tasks whose `Art tool:` is `blender`, the default. `baku.md` is the same loop through Baku.
+
 On a Mac, Blender is at `/Applications/Blender.app/Contents/MacOS/Blender` and is not on PATH; elsewhere use `blender`. These steps were proven with Blender 5.2. It runs in the background, one process per task, so parallel art tasks never share state. Proven path: a scripted mesh exported to FBX imported at 1 m scale with identity rotation.
 
 ## The loop

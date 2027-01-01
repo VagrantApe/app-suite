@@ -38,11 +38,19 @@ Done when `main` contains the task, the tests ran green on the merged tree, and 
 
 | Lane | Limit | Why |
 |---|---|---|
-| Editor | 4 agents holding an Editor; 2 while a build runs | Memory and CPU. Raise it only after watching `ps` on a real game |
+| Editor | 4 agents holding an Editor, across every session; 2 while a build runs | Memory and CPU. Raise it only after watching `ps` on a real game |
 | Path | One writer per `owns:` path; one writer per scene or prefab | YAML merges are a fallback, not a plan |
 | Settings | One task at a time touching `ProjectSettings/` or `Packages/`, run by the conductor on `main` with no task in flight that needs the same setting | Every worktree inherits them at creation; a build-target switch reimports everything |
 | Landing | One merge at a time | Each landing is tested against the main the next one will see |
-| Build | One player build at a time, from `main` | IL2CPP and Gradle saturate the machine |
-| Device | One `playtester` | One phone, one adb. Any emulator it starts is shut down when the walk ends |
+| Build | One player build at a time on this machine, from `main` | IL2CPP and Gradle saturate the machine |
+| Device | One `playtester` on this machine, across every session | One phone, one adb. Any emulator it starts is shut down when the walk ends |
 
-Agents that hold no Editor (an `asset-maker` running only Blender, a `game-reviewer` reading code) sit outside the Editor lane.
+## Shared lanes
+
+The Editor, Build and Device lanes belong to the whole machine, not to this session: every other conductor (studio, foundry, arcade) draws on the same ones, and `node <studio>/scripts/lane.mjs` keeps the count (written `lane` below; call it in full).
+- Before you start an agent, take what it will hold, labelled with the game and task: `lane take editor "<Game> <Tn>"` for each agent that holds an Editor; `lane take build "<Game> <Tn>"` and `lane take device "<Game> <Tn>"` for a `playtester`; `lane take device …` for a `game-reviewer` that measures on the phone.
+- `busy` (exit 1) names who holds the lane. Leave the task ready, start what else fits, and say so under *Next up*. Do not wait or poll.
+- When the agent has reported, before you land its task: `lane free <lane> "<label>"` with the same label.
+- `lane list` shows every hold. A hold ends with the session that took it.
+
+Agents that hold no Editor (an `asset-maker` running only Blender or Baku, a `game-reviewer` reading code) sit outside the Editor lane.

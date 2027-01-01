@@ -34,6 +34,14 @@ test('settings: the environment wins, then the defaults, and ~ is expanded', () 
   assert.equal(settings({ ...env, ARCADE_PAGES_PROJECT: '${user_config.pages_project}' }).pages_project, '')
 })
 
+test('the art tool is blender unless the owner chose baku', () => {
+  const env = { XDG_CONFIG_HOME: '/nonexistent' }
+  assert.equal(settings(env).art_tool, 'blender')
+  assert.equal(settings({ ...env, ARCADE_ART_TOOL: 'Baku' }).art_tool, 'baku')
+  assert.equal(settings({ ...env, ARCADE_ART_TOOL: 'maya' }).art_tool, 'blender')
+  assert.equal(settings({ ...env, CLAUDE_PLUGIN_OPTION_ART_TOOL: '${user_config.art_tool}' }).art_tool, 'blender')
+})
+
 test('every agent in the crew table exists', () => {
   const agents = readdirSync(join(plugin, 'agents')).map((f) => f.replace(/\.md$/, ''))
   const table = readFileSync(join(skill, 'SKILL.md'), 'utf8')

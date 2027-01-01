@@ -29,4 +29,3 @@ Send back, worst first:
 - **Claimed but unproven:** ticked tasks you found no evidence for.
 - **Rehearsed only or unmeasured:** budgets with no device number, and what is needed to get one.
 - **Clean:** what you checked and found sound, one line each.
-- "Cleanup: nothing left running"

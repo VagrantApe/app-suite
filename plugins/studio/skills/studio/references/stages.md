@@ -3,7 +3,7 @@
 A game moves through these on its `docs/BOARD.md`. The conductor writes the tasks under each stage; the done criterion is what the stage as a whole must show. Three gates, each the owner's.
 
 ## G0 Concept
-`docs/DESIGN.md`, one page, written by the conductor with the owner: core loop in one sentence, controls (one thumb, two thumbs, tilt), orientation, session length, camera, art direction a Blender script can deliver (low-poly, flat colour), the contents of the first playable, and the monetization intent (LevelPlay ads, Unity IAP) so the loop leaves room for it.
+`docs/DESIGN.md`, one page, written by the conductor with the owner: core loop in one sentence, controls (one thumb, two thumbs, tilt), orientation, session length, camera, art direction a Blender or Baku script can deliver (low-poly, flat colour), the contents of the first playable, and the monetization intent (LevelPlay ads, Unity IAP) so the loop leaves room for it.
 
 **GATE: concept.** The owner approves the page. Then the conductor creates the private repo (`gh repo create <github-owner>/<Game> --private --source . --push`).
 
@@ -24,7 +24,7 @@ Done when one full round of the loop (start, play, fail or win, restart) runs on
 **GATE: playable.** The owner plays the build on their phone. Their changes become tasks in this stage and the gate stays open.
 
 ## G3 Content and feel
-Art sets (`asset-maker`, `blender.md`), audio, UI, levels, juice. Art tasks replace grey-box primitives inside the feature prefabs they are assigned, one prefab owner at a time.
+Art sets (`asset-maker`, `blender.md` or `baku.md`), audio, UI, levels, juice. Art tasks replace grey-box primitives inside the feature prefabs they are assigned, one prefab owner at a time.
 
 Done when no grey-box primitive or placeholder is visible in a full walk of the game.
 

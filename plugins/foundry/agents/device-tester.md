@@ -18,7 +18,7 @@ How you work:
 - Walk every screen and the main action of the app, in light and dark, including the paywall, onboarding and empty states.
 - Save a screenshot of each screen to `~/Downloads/<folder>/screens/` with a name that says what it shows (`<folder>-03-results-dark.png`). Open each one and look at it before you count the screen as seen.
 - A defect that stops the app launching or a screen opening: fix it, run `npm run check`, commit, carry on. Every other defect goes in the report for an `app-builder`.
-- **Shut down every emulator or simulator you started before you report.** Run `adb -s emulator-5554 emu kill` (or `xcrun simctl shutdown all`), then confirm `pgrep -fl qemu-system` prints nothing. Never leave one running, not even "for next time": a headless emulator left running burns about 7 cores and overheats the owner's laptop. Stopping it and starting it again later is always the right call.
+- Shut down every emulator or simulator you started before you report, as the ground rules set out.
 - A phone the owner is using is theirs: leave their apps and data as you found them.
 - When you finish, stop Metro and close what you started, so the lane is free.
 

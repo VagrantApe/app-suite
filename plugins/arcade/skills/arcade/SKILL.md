@@ -21,6 +21,7 @@ The reference files and briefs use these names:
 - `<arcade>`: this skill's folder, `${CLAUDE_PLUGIN_ROOT}/skills/arcade`.
 - `<games>`: the folder that holds the games, one folder per game. It is the `games_dir` setting: `${user_config.games_dir}`.
 - `<packs>`: `<games>/.packs`, where the community three.js skill packs are fetched to (below).
+- `<art-tool>`: what art tasks model with. It is the `art_tool` setting: `${user_config.art_tool}`. `blender` (stock Blender run in the background, the default) or `baku` (headless Blender driven by the `ba` CLI, when the owner has Baku installed).
 - `<github-owner>`: the GitHub account the game repos go under: `${user_config.github_owner}`. Empty means the account `gh` is signed in to (`gh api user --jq .login`).
 - `<pages-project>` and `<play-domain>`: the Cloudflare Pages project and the custom domain games ship to: `${user_config.pages_project}` and `${user_config.play_domain}`. `deploy.md` says what an empty one means.
 
@@ -45,7 +46,7 @@ Read before the first pass:
 |---|---|---|---|
 | `mechanic-builder` | Opus | One vertical feature, test-first; or a `core` task | yes |
 | `level-builder` | Opus | One scene, level or UI screen | yes |
-| `prop-maker` | Sonnet | One art or audio set from code, CC0 packs and Blender | yes |
+| `prop-maker` | Sonnet | One art or audio set from code, CC0 packs and Blender (stock, or through Baku) | yes |
 | `browser-tester` | Opus | The build from `main` in phone and desktop viewports and on the phone; captures; defects | no (device lane) |
 | `arcade-reviewer` | Opus | Independent check before a gate: claims against evidence, the budgets | no |
 
@@ -53,7 +54,7 @@ Start each one with the Agent tool as `arcade:<agent>` (`arcade:mechanic-builder
 
 ## A pass
 
-1. **Scan.** `node <arcade>/scripts/status.mjs [Game …]`. It prints each game's stage, next gate, in-flight tasks with their worktrees, tasks that are ready, why the rest are blocked, and every dev server, browser and Blender still running. Done when you hold that for every game in the pass.
+1. **Scan.** `node <arcade>/scripts/status.mjs [Game …]`. It prints each game's stage, next gate, in-flight tasks with their worktrees, tasks that are ready, why the rest are blocked, and every dev server, browser, Blender and Baku session still running. Done when you hold that for every game in the pass.
 
 2. **Take in the owner's words.** An approval ticks its `GATE:` line with their words quoted beside it (`(owner, 2026-12-21: "feels good")`). Changes and bugs become tasks in the stage the gate guards. Done when nothing the owner said is unrecorded.
 
@@ -68,9 +69,9 @@ Start each one with the Agent tool as `arcade:<agent>` (`arcade:mechanic-builder
 
    Done when every open goal of the current stage is covered by a task with `owns:`, `done when:` and `agent:` lines.
 
-5. **Start the crew.** Take ready tasks from the top of the board until a lane in `worktrees.md` is full. Create each worktree, then start all the agents in one message. Mark each line `[~] (agent: <type>)`. Done when every picked task is running or you have said why it could not start.
+5. **Start the crew.** Take ready tasks from the top of the board until a lane in `worktrees.md` is full, taking the shared lanes (*Shared lanes* there) for each. Create each worktree, then start all the agents in one message. Mark each line `[~] (agent: <type>)`. Done when every picked task is running or you have said why it could not start.
 
-6. **Close the pass.** Advance `stage:` when every task above the next gate is ticked. Set `waiting_on:` to the one thing the owner must do, or empty. When a gate is newly ready, send one `PushNotification` naming the game, the gate and what to open (the preview URL, or the full paths), and copy the captures to `~/Downloads/<Game>/`. Commit the board. Before you report, run `pgrep -fl 'node .*vite|ms-playwright|Blender.*(--background|-b )|wrangler'` and stop every process no running task holds, by its pid, then confirm the command prints nothing you cannot name. Never tell the owner nothing is running without this check. Report as below.
+6. **Close the pass.** Advance `stage:` when every task above the next gate is ticked. Set `waiting_on:` to the one thing the owner must do, or empty. When a gate is newly ready, send one `PushNotification` naming the game, the gate and what to open (the preview URL, or the full paths), and copy the captures to `~/Downloads/<Game>/`. Commit the board. Before you report, run `pgrep -fl 'node .*vite|ms-playwright|Blender.*(--background|-b )|ba-daemon|wrangler'` and stop every process no running task holds, by its pid (a Baku session with `ba --session <name> session.shutdown`; `ba daemon list` names them), then confirm the command prints nothing you cannot name. Do this check silently: leave it out of the report, along with what you shut down and what a running task or another session holds. Mention it only when something that should stop will not. Report as below.
 
 When an agent finishes later in the session, run steps 3 to 6 again for its game.
 
@@ -81,10 +82,9 @@ An agent starts knowing only its brief. Each one carries:
 - the task line and its `owns:`, `needs:` and `done when:` lines, copied from the board
 - the core messages, features or asset sets from landed tasks that it builds on, by path
 - `Paths:` the full paths of `<arcade>`, `<games>` and `<packs>`
+- for a `prop-maker`, `Art tool:` `blender` or `baku`, from the setting
 - the pack skills for this task, by full path, from `references/skills.md`
 - `<arcade>/references/ground-rules.md`
-- "Stop every dev server, preview server, browser and Blender you started before you report" (the ground rules' hard rule), written out in every brief
-- what to send back: commits, the highest proof rung reached and what it saw there, capture paths, what it could not verify, follow-ups outside its `owns:`, and any `@owner` item
 
 A choice the brief leaves open stalls an agent or gets guessed. Decide in the brief: the feature's name, its messages, the states a capture must show.
 

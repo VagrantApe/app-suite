@@ -102,13 +102,13 @@ function worktrees(dir) {
   return list;
 }
 
-// Dev servers, preview servers, Playwright browsers and background Blenders.
+// Dev servers, preview servers, Playwright browsers, background Blenders and Baku (headless Blender) sessions.
 function running() {
-  const out = sh('pgrep', ['-fl', 'node .*vite|ms-playwright|Blender.*(--background|-b )|wrangler']);
+  const out = sh('pgrep', ['-fl', 'node .*vite|ms-playwright|Blender.*(--background|-b )|ba-daemon|wrangler']);
   return out.split('\n').filter(Boolean).map((l) => {
     const [pid, ...cmd] = l.split(' ');
     const text = cmd.join(' ');
-    const kind = /ms-playwright/.test(text) ? 'browser' : /Blender/.test(text) ? 'blender' : /wrangler/.test(text) ? 'wrangler' : 'vite';
+    const kind = /ms-playwright/.test(text) ? 'browser' : /ba-daemon/.test(text) ? 'baku' : /Blender/.test(text) ? 'blender' : /wrangler/.test(text) ? 'wrangler' : 'vite';
     return { pid, kind, cwd: sh('lsof', ['-a', '-p', pid, '-d', 'cwd', '-Fn']).split('\n').find((x) => x.startsWith('n'))?.slice(1) ?? '' };
   });
 }

@@ -68,6 +68,12 @@ Each app keeps its state in `docs/PIPELINE.md`, so a new session picks up where 
 
 The conductor works best on the strongest model you have. The crew's models are set in each agent's file (`agents/*.md`): the builders, tester and reviewer run on Opus, and the store and research agents on Sonnet.
 
+## More than one session
+
+The one emulator or simulator and the one local release build are shared by the whole machine, whichever plugin or session wants them. Before the conductor starts an agent that needs one, it takes the lane with `skills/foundry/scripts/lane.mjs`; when another session holds it, the task waits and the conductor starts something else. A hold ends with the session that took it. Studio, Foundry and Arcade ship the same script and count against the same lanes, kept in `~/.local/state/app-suite/lanes` (`%LOCALAPPDATA%\app-suite\lanes` on Windows; set `LANE_DIR` to move it). `node skills/foundry/scripts/lane.mjs list` shows who holds what.
+
+It runs on macOS and Linux. The Windows path is written but has not been run.
+
 ## What the hook does
 
 The plugin installs one hook, `hooks/ground-rules.mjs`, which stops an agent before a step that is yours alone:

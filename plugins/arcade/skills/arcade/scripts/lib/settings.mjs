@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Where the arcade plugin's settings come from, first hit wins:
-//   1. the environment: ARCADE_GAMES_DIR, ARCADE_GITHUB_OWNER, ARCADE_PAGES_PROJECT, ARCADE_PLAY_DOMAIN
+//   1. the environment: ARCADE_GAMES_DIR, ARCADE_GITHUB_OWNER, ARCADE_PAGES_PROJECT, ARCADE_PLAY_DOMAIN, ARCADE_ART_TOOL
 //   2. Claude Code's plugin settings, where it exports them (CLAUDE_PLUGIN_OPTION_<KEY>)
 //   3. ~/.config/arcade/settings.json
 //   4. the default below
@@ -16,6 +16,7 @@ import { pathToFileURL } from 'node:url';
 const DEFAULTS = {
   games_dir: '~/code/threejs',
   github_owner: '',
+  art_tool: 'blender',
   pages_project: '',
   play_domain: '',
 };
@@ -37,6 +38,8 @@ export function settings(env = process.env) {
     const value = [env[`ARCADE_${upper}`], legacy, env[`CLAUDE_PLUGIN_OPTION_${upper}`], saved[key], DEFAULTS[key]].find(usable) ?? '';
     out[key] = PATHS.has(key) ? expand(value.trim()) : value.trim();
   }
+  // What art tasks model with: stock Blender unless the owner chose Baku.
+  out.art_tool = out.art_tool.toLowerCase() === 'baku' ? 'baku' : 'blender';
   return out;
 }
 

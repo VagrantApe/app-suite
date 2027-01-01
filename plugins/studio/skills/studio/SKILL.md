@@ -22,6 +22,7 @@ The reference files and briefs use these names:
 - `<games>`: the folder that holds the games, one folder per game. It is the `games_dir` setting: `${user_config.games_dir}`.
 - `<github-owner>`: the GitHub account the game repos go under: `${user_config.github_owner}`. Empty means the account `gh` is signed in to (`gh api user --jq .login`).
 - The company name and the bundle id prefix for new games: `${user_config.company_name}` and `${user_config.bundle_prefix}` (a game called Sky Hopper gets `<bundle-prefix>.skyhopper`).
+- `<art-tool>`: what art tasks model with. It is the `art_tool` setting: `${user_config.art_tool}`. `blender` (stock Blender run in the background, the default) or `baku` (headless Blender driven by the `ba` CLI, when the owner has Baku installed).
 - `<unity-skills>`: the folder Unity's own skills are installed in (`unity-cli`, `unity-pipeline`, `unity-ai`, `ui` and the rest), normally `~/.claude/skills`. They are Unity's, not part of this plugin. Check they are in your skill list before the first pass; when one a reference names is missing, tell the owner which, once, and carry on without it.
 
 A value that is empty, or still shows `${...}`, was not set in Claude Code: read it with `node <studio>/scripts/lib/settings.mjs`, which also reads `~/.config/studio/settings.json` and has the defaults. Ask the owner for a company name or bundle prefix that is empty there too, and offer to save it in that file. Put the resolved full paths in every brief.
@@ -38,7 +39,7 @@ Read before the first pass:
 |---|---|---|---|
 | `feature-builder` | Opus | One vertical feature: code, tests, its prefab and data | yes |
 | `scene-builder` | Opus | One scene or UI screen, built through the Editor | yes |
-| `asset-maker` | Sonnet | One art or audio set from Blender and code | only to import |
+| `asset-maker` | Sonnet | One art or audio set from Blender (stock, or through Baku) and code | only to import |
 | `playtester` | Opus | Android build on the phone, screenshots, defects | no (device lane) |
 | `game-reviewer` | Opus | Independent check: claims against evidence, mobile gates | to measure |
 
@@ -60,9 +61,9 @@ Start each one with the Agent tool as `studio:<agent>` (`studio:feature-builder`
 
    Done when every open goal of the current stage is covered by a task with `owns:`, `done when:` and `agent:` lines.
 
-5. **Start the crew.** Take ready tasks from the top of the board until a lane in `worktrees.md` is full. Create each worktree, then start all the agents in one message. Mark each line `[~] (agent: <type>)`. Done when every picked task is running or you have said why it could not start.
+5. **Start the crew.** Take ready tasks from the top of the board until a lane in `worktrees.md` is full, taking the shared lanes (*Shared lanes* there) for each. Create each worktree, then start all the agents in one message. Mark each line `[~] (agent: <type>)`. Done when every picked task is running or you have said why it could not start.
 
-6. **Close the pass.** Advance `stage:` when every task above the next gate is ticked. Set `waiting_on:` to the one thing the owner must do, or empty. When a gate is newly ready, send one `PushNotification` naming the game, the gate and the full paths to look at, and copy the `.apk` and captures to `~/Downloads/<Game>/`. Commit the board. Before you report, run `pgrep -fl 'qemu-system|Unity -batchmode'`: kill any emulator, and any batch Editor no running task holds, then confirm it printed nothing. Never tell the owner nothing is running without this check. Report as below.
+6. **Close the pass.** Advance `stage:` when every task above the next gate is ticked. Set `waiting_on:` to the one thing the owner must do, or empty. When a gate is newly ready, send one `PushNotification` naming the game, the gate and the full paths to look at, and copy the `.apk` and captures to `~/Downloads/<Game>/`. Commit the board. Before you report, run `pgrep -fl 'qemu-system|Unity -batchmode'`: kill any emulator, and any batch Editor no running task holds, then confirm it printed nothing of yours. Do this check silently: leave it out of the report, along with what you shut down and what a running task or another session holds. Mention it only when something that should stop will not. Report as below.
 
 When an agent finishes later in the session, run steps 3 to 6 again for its game.
 
@@ -73,9 +74,8 @@ An agent starts knowing only its brief. Each one carries:
 - the task line and its `owns:`, `needs:` and `done when:` lines, copied from the board
 - the Core structs or prefabs from landed tasks that it builds on, by path
 - `Paths:` the full paths of `<studio>`, `<games>` and `<unity-skills>`
+- for an `asset-maker`, `Art tool:` `blender` or `baku`, from the setting
 - `<studio>/references/ground-rules.md`
-- "Shut down every emulator, simulator and Editor you started before you report" (the ground rules' hard rule), written out in every brief
-- what to send back: commits, the highest proof rung reached and what it saw there, capture paths, what it could not verify, follow-ups outside its `owns:`, and any `@owner` item
 
 Unity skills ask clarifying questions when a brief leaves a choice open, and a stalled agent holds an Editor lane. Decide in the brief.
 
